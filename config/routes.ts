@@ -48,6 +48,12 @@
 		icon: 'ShoppingOutlined',
 		component: './SanPham',
 	},
+	{
+		path: '/don-hang',
+		name: 'DonHang',
+		icon: 'ShoppingCartOutlined',
+		component: './DonHang',
+	},
 
 	// DANH MUC HE THONG
 	// {

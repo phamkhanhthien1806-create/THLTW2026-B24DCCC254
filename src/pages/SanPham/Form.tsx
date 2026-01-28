@@ -1,13 +1,27 @@
-import { Form, Input, InputNumber, Modal, ModalProps } from 'antd';
+import { Form, Input, InputNumber, Modal, ModalProps, Select } from 'antd';
 import { Product } from '@/models/sanpham';
+import { useEffect } from 'react';
 
 interface ProductFormModalProps extends ModalProps {
 	visible?: boolean;
 	onSubmit: (values: Omit<Product, 'id'>) => void;
+	initialValues?: Partial<Omit<Product, 'id'>>;
 }
 
-export const ProductFormModal: React.FC<ProductFormModalProps> = ({ onSubmit, ...modalProps }) => {
+export const ProductFormModal: React.FC<ProductFormModalProps> = ({ onSubmit, initialValues, ...modalProps }) => {
 	const [form] = Form.useForm();
+
+	useEffect(() => {
+		if (modalProps.visible) {
+			form.setFieldsValue({
+				name: '',
+				category: '',
+				price: undefined,
+				quantity: undefined,
+				...initialValues,
+			});
+		}
+	}, [modalProps.visible, initialValues, form]);
 
 	const handleOk = async () => {
 		try {
@@ -15,27 +29,14 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({ onSubmit, ..
 			onSubmit(values);
 			form.resetFields();
 			modalProps.onCancel?.({} as any);
-		} catch (error) {}
+		} catch {
+			// ignore
+		}
 	};
 
 	return (
-		<Modal
-			title='Thêm sản phẩm mới'
-			okText='Thêm'
-			cancelText='Hủy'
-			visible={modalProps.visible}
-			{...modalProps}
-			onOk={handleOk}
-		>
-			<Form
-				form={form}
-				layout='vertical'
-				initialValues={{
-					name: '',
-					price: undefined,
-					quantity: undefined,
-				}}
-			>
+		<Modal cancelText='Hủy' visible={modalProps.visible} {...modalProps} onOk={handleOk}>
+			<Form form={form} layout='vertical'>
 				<Form.Item
 					label='Tên sản phẩm'
 					name='name'
@@ -47,6 +48,24 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({ onSubmit, ..
 					]}
 				>
 					<Input placeholder='Nhập tên sản phẩm' />
+				</Form.Item>
+
+				<Form.Item
+					label='Danh mục'
+					name='category'
+					rules={[
+						{
+							required: true,
+							message: 'Vui lòng chọn danh mục!',
+						},
+					]}
+				>
+					<Select placeholder='Chọn danh mục'>
+						<Select.Option value='Laptop'>Laptop</Select.Option>
+						<Select.Option value='Điện thoại'>Điện thoại</Select.Option>
+						<Select.Option value='Máy tính bảng'>Máy tính bảng</Select.Option>
+						<Select.Option value='Phụ kiện'>Phụ kiện</Select.Option>
+					</Select>
 				</Form.Item>
 
 				<Form.Item
@@ -68,7 +87,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({ onSubmit, ..
 				</Form.Item>
 
 				<Form.Item
-					label='Số lượng'
+					label='Số lượng tồn kho'
 					name='quantity'
 					rules={[
 						{
@@ -77,14 +96,15 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({ onSubmit, ..
 						},
 						{
 							type: 'number',
-							min: 1,
-							message: 'Số lượng phải là số nguyên dương!',
+							min: 0,
+							message: 'Số lượng không được âm!',
 						},
 					]}
 				>
-					<InputNumber placeholder='Nhập số lượng' min={1} step={1} style={{ width: '100%' }} />
+					<InputNumber placeholder='Nhập số lượng' min={0} step={1} style={{ width: '100%' }} />
 				</Form.Item>
 			</Form>
 		</Modal>
 	);
 };
+
