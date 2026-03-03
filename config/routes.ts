@@ -1,4 +1,4 @@
-﻿export default [
+export default [
 	{
 		path: '/user',
 		layout: false,
@@ -53,6 +53,16 @@
 		name: 'DonHang',
 		icon: 'ShoppingCartOutlined',
 		component: './DonHang',
+	},
+	{
+		path: '/tro-choi',
+		name: 'Trò chơi',
+		component: './TroChoi',
+	},
+	{
+		path: '/quan-ly-hoc-tap',
+		name: 'Quản Lý Học Tập',
+		component: './QuanLyHocTap',
 	},
 
 	// DANH MUC HE THONG
