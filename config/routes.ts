@@ -64,6 +64,16 @@ export default [
 		name: 'Quản Lý Học Tập',
 		component: './QuanLyHocTap',
 	},
+	{
+		path: '/tro-choi-keo-bua-bao',
+		name: 'Trò Chơi Kéo Búa Bao',
+		component: './TroChoiKeoBuaBao',
+	},
+	{
+		path: '/quan-ly-ngan-hang-cau-hoi',
+		name: 'Quản Lý Ngân Hàng Câu Hỏi',
+		component: './QuanLyNganHangCauHoi',
+	},
 
 	// DANH MUC HE THONG
 	// {
