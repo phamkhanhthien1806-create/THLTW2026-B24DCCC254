@@ -37,7 +37,7 @@ interface LichHoc {
 	ghiChu: string;
 }
 
-/** Mục tiêu học tập theo tháng (YYYY-MM) */
+/** Mục tiêu học tập theo tháng (thêm chức năng này) */
 interface MucTieuThang {
 	khoaThang: string;
 	tongGio: number;
@@ -373,7 +373,9 @@ export default function QuanLyHocTap() {
 									<InputNumber min={0} step={1} style={{ width: 120 }} />
 								</Form.Item>
 								<Form.Item>
-									<Button type='primary' htmlType='submit'>Lưu mục tiêu tổng</Button>
+									<Button type='primary' htmlType='submit'>
+										Lưu mục tiêu tổng
+									</Button>
 								</Form.Item>
 							</Form>
 						</div>
@@ -381,7 +383,8 @@ export default function QuanLyHocTap() {
 						<div>
 							<Text strong>Tổng quan tháng {khoaThang}</Text>
 							<div style={{ marginTop: 4 }}>
-								Đã học: <Tag color='blue'>{tongThucTe} giờ</Tag> — Mục tiêu: <Tag color='purple'>{mucTieuHienTai.tongGio} giờ</Tag>
+								Đã học: <Tag color='blue'>{tongThucTe} giờ</Tag> — Mục tiêu:{' '}
+								<Tag color='purple'>{mucTieuHienTai.tongGio} giờ</Tag>
 								{mucTieuHienTai.tongGio > 0 && (
 									<>
 										{' — '}
@@ -400,7 +403,13 @@ export default function QuanLyHocTap() {
 							dataSource={duLieuBangMucTieu}
 							columns={[
 								{ title: 'Môn học', key: 'ten', render: (_, r) => r.mon.ten },
-								{ title: 'Mục tiêu (giờ)', dataIndex: 'mucTieuGio', key: 'mucTieu', width: 120, render: (v: number) => v || '—' },
+								{
+									title: 'Mục tiêu (giờ)',
+									dataIndex: 'mucTieuGio',
+									key: 'mucTieu',
+									width: 120,
+									render: (v: number) => v || '—',
+								},
 								{ title: 'Đã học (giờ)', dataIndex: 'thucTeGio', key: 'thucTe', width: 120 },
 								{
 									title: 'Trạng thái',
@@ -408,7 +417,11 @@ export default function QuanLyHocTap() {
 									width: 140,
 									render: (_, r) => {
 										if (r.mucTieuGio <= 0) return <Text type='secondary'>Chưa đặt mục tiêu</Text>;
-										return r.thucTeGio >= r.mucTieuGio ? <Tag color='green'>Hoàn thành</Tag> : <Tag color='red'>Chưa đạt</Tag>;
+										return r.thucTeGio >= r.mucTieuGio ? (
+											<Tag color='green'>Hoàn thành</Tag>
+										) : (
+											<Tag color='red'>Chưa đạt</Tag>
+										);
 									},
 								},
 								{
@@ -470,7 +483,10 @@ export default function QuanLyHocTap() {
 				visible={modalMucTieuMon}
 				title={monDatMucTieu ? `Mục tiêu môn: ${monDatMucTieu.ten}` : 'Đặt mục tiêu môn'}
 				onOk={luuMucTieuMon}
-				onCancel={() => { setModalMucTieuMon(false); setMonDatMucTieu(null); }}
+				onCancel={() => {
+					setModalMucTieuMon(false);
+					setMonDatMucTieu(null);
+				}}
 				destroyOnClose
 			>
 				<Form form={formMucTieuMon} layout='vertical'>
