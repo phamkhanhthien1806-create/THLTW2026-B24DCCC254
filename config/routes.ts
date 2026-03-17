@@ -74,6 +74,11 @@ export default [
 		name: 'Quản Lý Ngân Hàng Câu Hỏi',
 		component: './QuanLyNganHangCauHoi',
 	},
+	{
+		path: '/TH03',
+		name: 'TH03',
+		component: './TH03',
+	},
 
 	// DANH MUC HE THONG
 	// {
