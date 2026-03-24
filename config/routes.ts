@@ -79,6 +79,11 @@ export default [
 		name: 'TH03',
 		component: './TH03',
 	},
+	{
+		path: '/quan-ly-so-van-bang-tot-nghiep',
+		name: 'Quản lý sổ văn bằng tốt nghiệp',
+		component: './QuanLySoVanBangTotNghiep',
+	},
 
 	// DANH MUC HE THONG
 	// {
