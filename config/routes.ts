@@ -94,6 +94,11 @@ export default [
 		name: 'Kế hoạch du lịch',
 		component: './KeHoachDuLich',
 	},
+	{
+		path: '/quan-ly-khoa-hoc-online',
+		name: 'quản lý khóa học online',
+		component: './QuanLyKhoaHocOnline',
+	},
 
 	// DANH MUC HE THONG
 	// {
