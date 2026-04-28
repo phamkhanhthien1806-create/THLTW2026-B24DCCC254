@@ -104,6 +104,11 @@ export default [
 		name: 'blog cá nhân',
 		component: './BlogCaNhan',
 	},
+	{
+		path: '/ung-dung-the-duc',
+		name: 'Ứng dụng thể dục',
+		component: './UngDungTheDuc',
+	},
 
 	// DANH MUC HE THONG
 	// {
