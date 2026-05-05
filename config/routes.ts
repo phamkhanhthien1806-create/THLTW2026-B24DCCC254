@@ -109,6 +109,11 @@ export default [
 		name: 'Ứng dụng thể dục',
 		component: './UngDungTheDuc',
 	},
+	{
+		path: '/theo-doi-cong-viec',
+		name: 'Theo dõi công việc',
+		component: './TheoDoiCongViec',
+	},
 
 	// DANH MUC HE THONG
 	// {
